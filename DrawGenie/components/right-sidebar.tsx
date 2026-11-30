@@ -17,9 +17,7 @@ import {
 import { useEditorStore } from "@/store/useEditorState";
 
 export const RightSidebar = () => {
-  // ======================================
   // ZUSTAND STATES & ACTIONS
-  // ======================================
 
   // History mein saved tamam images
   // Current selected index
@@ -27,7 +25,7 @@ export const RightSidebar = () => {
   const { history, currentIndex, selectVersion, clearHistory } = useEditorStore();
 
   return (
-    <aside className="flex h-full w-40 flex-col shrink-0 border-l border-zinc-800 bg-zinc-950/50 z-20 overflow-hidden">
+    <aside className="flex h-full w-40 flex-col shrink-0 border-l border-zinc-800 bg-zinc-950/50 z-20 overflow-hidden ">
       {/* ==================================
           HISTORY IMAGES
       ================================== */}

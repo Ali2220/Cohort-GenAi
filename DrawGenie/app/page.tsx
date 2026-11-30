@@ -13,7 +13,7 @@ import { useEditorStore } from "@/store/useEditorState";
 export default function Home() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { image, setImage } = useEditorStore();
+  const { image, setImage, isHistoryOpen } = useEditorStore();
 
   // FILE CHANGE HANDLER
   // Ye function tab call hota hai jab user file picker se image select karta hai
@@ -134,7 +134,8 @@ export default function Home() {
           </main>
 
           {/* RIGHT COLUMNS EDIT HISTORY */}
-          <RightSidebar />
+          {isHistoryOpen ? <RightSidebar /> : null}
+          
         </div>
       </div>
     </>

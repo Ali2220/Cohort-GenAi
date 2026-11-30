@@ -18,6 +18,8 @@ type EditorState = {
   // Currently selected image ka index
   currentIndex: number;
 
+  isHistoryOpen: boolean;
+
   // IMAGE ACTIONS
   setImage: (image: string | null) => void;
   setPrompt: (prompt: string) => void;
@@ -35,23 +37,21 @@ type EditorState = {
 
   // clearHistory
   clearHistory: () => void;
+
+  // toggleHistory
+  toggleHistory: () => void;
 };
 
-// ======================================
 // ZUSTAND STORE
-// ======================================
-
 export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
-    // ======================================
     // INITIAL STATES
-    // ======================================
-
     image: null,
     prompt: "",
     history: [],
     // -1 ka matlab hai ke koi image select nahi hai
     currentIndex: -1,
+    isHistoryOpen: true,
 
     // SET IMAGE
     setImage: (image) =>
@@ -194,6 +194,20 @@ export const useEditorStore = create<EditorState>()(
           image: selectedImage,
         };
       }),
+
+    toggleHistory: () =>
+      set(
+        (state) => {
+          const isHistoryOpen = state.isHistoryOpen;
+          const changeHistoryState: boolean = !isHistoryOpen;
+
+          return {
+            isHistoryOpen: changeHistoryState,
+          };
+        },
+        false,
+        "toggleHistory",
+      ),
 
     // GENERATE AI IMAGE EDIT
     generateEdit: async () => {

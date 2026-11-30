@@ -73,8 +73,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // match[1] = Original image ka MIME type.
-    // match[2] = Sirf Base64 encoded image data.
+    // match[1] = image/png ya image/jpeg ya image/webp
+    // match[2] = iVBORw0KGgo... (Base64 encoded string)
     const base64Data = match[2];
 
     // Base64 decode karne se pehle size check karo.

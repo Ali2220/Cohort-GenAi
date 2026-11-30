@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/store/useEditorState";
 
 export function Navbar() {
-
-  const { undo, redo, currentIndex, history } = useEditorStore()
+  const { undo, redo, currentIndex, history, toggleHistory, isHistoryOpen } =
+    useEditorStore();
 
   return (
     <header className="h-16 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between px-4 shrink-0 z-50">
@@ -98,8 +98,9 @@ export function Navbar() {
               "h-9 w-9 transition-all duration-200 bg-zinc-800 text-zinc-100 border border-zinc-700",
             )}
             title="Open History"
+            onClick={toggleHistory}
           >
-            <History size={18} />
+            {isHistoryOpen ? <X /> : <History size={18} />}
           </Button>
         </div>
       </div>
