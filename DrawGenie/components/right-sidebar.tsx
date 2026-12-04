@@ -22,13 +22,13 @@ export const RightSidebar = () => {
   // History mein saved tamam images
   // Current selected index
   // Aur image select karne ka action
-  const { history, currentIndex, selectVersion, clearHistory } = useEditorStore();
+  const { history, currentIndex, selectVersion, clearHistory } =
+    useEditorStore();
 
   return (
     <aside className="flex h-full w-40 flex-col shrink-0 border-l border-zinc-800 bg-zinc-950/50 z-20 overflow-hidden ">
-      {/* ==================================
-          HISTORY IMAGES
-      ================================== */}
+      {/* 
+          HISTORY IMAGES */}
 
       <div className="flex-1 min-h-0 w-full">
         <ScrollArea className="h-full w-full">

@@ -13,7 +13,7 @@ import { useEditorStore } from "@/store/useEditorState";
 export default function Home() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { image, setImage, isHistoryOpen } = useEditorStore();
+  const { image, setImage, isHistoryOpen, isGenerating } = useEditorStore();
 
   // FILE CHANGE HANDLER
   // Ye function tab call hota hai jab user file picker se image select karta hai
@@ -23,7 +23,7 @@ export default function Home() {
     // ?. → optional chaining (agar files undefined ho to crash na ho)
     const file = e.target.files?.[0];
 
-    if(!file) return
+    if (!file) return;
 
     // FileReader → Browser ka built-in API
     // File ko read karke Base64 string mein convert karta hai
@@ -84,7 +84,9 @@ export default function Home() {
 
               {/* MAIN EDITOR SCREEN */}
               <div className="w-full h-full flex items-center justify-center p-6 md:p-10">
-                {!image ? (
+                {isGenerating ? (
+                  <ImageGenerationLoading />
+                ) : !image ? (
                   <div className="text-center space-y-6 max-w-sm z-10 ">
                     <div className="w-24 h-24 bg-zinc-900/50 rounded-3xl border border-zinc-800 flex items-center justify-center mx-auto shadow-2xl shadow-yellow-900/10">
                       <Image
@@ -122,9 +124,6 @@ export default function Home() {
                   </div>
                 )}
               </div>
-
-              {/* render when image in generating */}
-              {/* <ImageGenerationLoading /> */}
             </div>
 
             {/* PROMPT INPUT AREA */}
@@ -135,7 +134,6 @@ export default function Home() {
 
           {/* RIGHT COLUMNS EDIT HISTORY */}
           {isHistoryOpen ? <RightSidebar /> : null}
-          
         </div>
       </div>
     </>

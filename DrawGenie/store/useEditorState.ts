@@ -20,6 +20,9 @@ type EditorState = {
 
   isHistoryOpen: boolean;
 
+  // loading screen ke liye
+  isGenerating: boolean;
+
   // IMAGE ACTIONS
   setImage: (image: string | null) => void;
   setPrompt: (prompt: string) => void;
@@ -52,6 +55,7 @@ export const useEditorStore = create<EditorState>()(
     // -1 ka matlab hai ke koi image select nahi hai
     currentIndex: -1,
     isHistoryOpen: true,
+    isGenerating: false,
 
     // SET IMAGE
     setImage: (image) =>
@@ -211,65 +215,77 @@ export const useEditorStore = create<EditorState>()(
 
     // GENERATE AI IMAGE EDIT
     generateEdit: async () => {
-      // Zustand se current image aur prompt lo
-      const { image, prompt } = get();
+      try {
+        // Zustand se current image aur prompt lo
+        const { image, prompt } = get();
 
-      // Agar image ya prompt missing hai
-      // to API request send nahi hogi
-      if (!image || !prompt.trim()) {
-        throw new Error("Please upload an image and enter a prompt");
+        // Agar image ya prompt missing hai
+        // to API request send nahi hogi
+        if (!image || !prompt.trim()) {
+          throw new Error("Please upload an image and enter a prompt");
+        }
+
+        set({
+          isGenerating: true,
+        });
+
+        // API REQUEST
+        // Image aur prompt Next.js backend ko bhejo
+        const response = await fetch("/api/edit-image", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            imageBase64: image,
+            prompt: prompt,
+          }),
+        });
+
+        // Backend response ko JSON mein convert karo
+        const result = await response.json();
+
+        // Agar API request fail ho jaye
+        // to error calling component ko milega
+        if (!response.ok) {
+          throw new Error(result.error || "Failed to edit image");
+        }
+
+        // Check karo edited image receive hui hai
+        if (
+          typeof result.editedImage !== "string" ||
+          !result.editedImage.startsWith("data:image/")
+        ) {
+          throw new Error("No valid edited image was returned");
+        }
+
+        // AI se generated image
+        const editedImage: string = result.editedImage;
+
+        // ==================================
+        // SAVE EDITED IMAGE IN HISTORY
+        // ==================================
+
+        // Zustand se latest history access karo
+        const currentHistory = get().history;
+
+        // Purani images preserve karte hue
+        // edited image array mein add karo
+        const updatedHistory = [...currentHistory, editedImage];
+
+        // setHistory action ko call karo
+        // Ye history, image aur currentIndex
+        // teeno ko automatically update karega
+        get().setHistory(updatedHistory);
+
+        console.log("Image edited and saved in history!");
+      } catch (error) {
+        throw new Error(`Image editing error: ${error}`);
+      } finally {
+        set({
+          isGenerating: false,
+        });
       }
-
-      // API REQUEST
-      // Image aur prompt Next.js backend ko bhejo
-      const response = await fetch("/api/edit-image", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          imageBase64: image,
-          prompt: prompt,
-        }),
-      });
-
-      // Backend response ko JSON mein convert karo
-      const result = await response.json();
-
-      // Agar API request fail ho jaye
-      // to error calling component ko milega
-      if (!response.ok) {
-        throw new Error(result.error || "Failed to edit image");
-      }
-
-      // Check karo edited image receive hui hai
-      if (
-        typeof result.editedImage !== "string" ||
-        !result.editedImage.startsWith("data:image/")
-      ) {
-        throw new Error("No valid edited image was returned");
-      }
-
-      // AI se generated image
-      const editedImage: string = result.editedImage;
-
-      // ==================================
-      // SAVE EDITED IMAGE IN HISTORY
-      // ==================================
-
-      // Zustand se latest history access karo
-      const currentHistory = get().history;
-
-      // Purani images preserve karte hue
-      // edited image array mein add karo
-      const updatedHistory = [...currentHistory, editedImage];
-
-      // setHistory action ko call karo
-      // Ye history, image aur currentIndex
-      // teeno ko automatically update karega
-      get().setHistory(updatedHistory);
-
-      console.log("Image edited and saved in history!");
     },
   })),
 );

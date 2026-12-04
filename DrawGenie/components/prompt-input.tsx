@@ -112,7 +112,7 @@ export const AIPromptInput = () => {
 
   const selectedModelData = models.find((m) => m.id === model);
 
-  const { image, setPrompt, generateEdit } = useEditorStore();
+  const { image, setPrompt, generateEdit, isGenerating } = useEditorStore();
 
   // HANDLE SUBMIT - Prompt Input Submit Handler
   // Ye function tab call hota hai jab user prompt input mein message or image submit karta hai
@@ -229,7 +229,7 @@ export const AIPromptInput = () => {
               </ModelSelectorContent>
             </ModelSelector>
           </PromptInputTools>
-          <PromptInputSubmit status={status} />
+          <PromptInputSubmit status={status} disabled={isGenerating}/>
         </PromptInputFooter>
       </PromptInput>
     </div>
