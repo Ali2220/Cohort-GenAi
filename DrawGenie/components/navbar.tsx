@@ -9,8 +9,55 @@ import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/store/useEditorState";
 
 export function Navbar() {
-  const { undo, redo, currentIndex, history, toggleHistory, isHistoryOpen } =
-    useEditorStore();
+  const {
+    undo,
+    redo,
+    currentIndex,
+    history,
+    toggleHistory,
+    isHistoryOpen,
+    image,
+    isGenerating,
+  } = useEditorStore();
+
+  // Download Selected Image.
+  function handleExport() {
+    // Image missing ya AI processing mein hai to stop karo
+    if (!image || isGenerating) {
+      return;
+    }
+
+    // Data URL se MIME type extract karo
+    const match = image.match(/^data:([^;]+);/);
+
+    // Agar match nahi mila to stop karo
+    if (!match) return;
+
+    // MIME type nikalo (image/png, image/jpeg, etc.)
+    const mimeType = match[1];
+
+    // MIME type se file extension nikalo
+    const extension = mimeType.split("/")[1];
+
+    // Selected version ke according filename banao
+    const fileName = `drawGenie_${currentIndex + 1}.${extension}`;
+
+    // Temporary anchor element create karo
+    const link = document.createElement("a");
+
+    // Image aur download filename assign karo
+    link.href = image;
+    link.download = fileName;
+
+    // Anchor element ko DOM mein add karo
+    document.body.appendChild(link);
+
+    // Programmatically download trigger karo
+    link.click();
+
+    // Temporary anchor element DOM se remove karo
+    link.remove();
+  }
 
   return (
     <header className="h-16 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between px-4 shrink-0 z-50">
@@ -81,6 +128,9 @@ export function Navbar() {
             variant="default"
             size="sm"
             className="h-9 bg-yellow-500 text-zinc-950 hover:bg-yellow-400 font-bold px-2.5 md:px-4"
+            type="button"
+            onClick={handleExport}
+            disabled={!image || isGenerating}
           >
             <span className="hidden md:inline">Export</span>
             <Download size={14} className="md:ml-2" />

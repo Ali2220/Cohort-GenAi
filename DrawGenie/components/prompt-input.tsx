@@ -119,6 +119,7 @@ export const AIPromptInput = () => {
   // (Enter key press ya Send button click)
 
   const handleSubmit = async (message: PromptInputMessage) => {
+    if (isGenerating) return
     // 1. Get prompt
     const userPrompt = message.text?.trim();
 
@@ -229,7 +230,7 @@ export const AIPromptInput = () => {
               </ModelSelectorContent>
             </ModelSelector>
           </PromptInputTools>
-          <PromptInputSubmit status={status} disabled={isGenerating}/>
+          <PromptInputSubmit status={status} disabled={isGenerating} />
         </PromptInputFooter>
       </PromptInput>
     </div>
