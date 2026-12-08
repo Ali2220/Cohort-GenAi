@@ -27,35 +27,20 @@ export function Navbar() {
       return;
     }
 
-    // Data URL se MIME type extract karo
-    const match = image.match(/^data:([^;]+);/);
-
-    // Agar match nahi mila to stop karo
-    if (!match) return;
-
-    // MIME type nikalo (image/png, image/jpeg, etc.)
-    const mimeType = match[1];
-
-    // MIME type se file extension nikalo
-    const extension = mimeType.split("/")[1];
-
-    // Selected version ke according filename banao
-    const fileName = `drawGenie_${currentIndex + 1}.${extension}`;
-
     // Temporary anchor element create karo
     const link = document.createElement("a");
 
-    // Image aur download filename assign karo
+    // Image URL aur download filename set karo
     link.href = image;
-    link.download = fileName;
+    link.download = `drawGenie_${currentIndex + 1}.png`;
 
-    // Anchor element ko DOM mein add karo
+    // Anchor ko DOM mein add karo
     document.body.appendChild(link);
 
-    // Programmatically download trigger karo
+    // Image download trigger karo
     link.click();
 
-    // Temporary anchor element DOM se remove karo
+    // Temporary anchor ko DOM se remove karo
     link.remove();
   }
 
