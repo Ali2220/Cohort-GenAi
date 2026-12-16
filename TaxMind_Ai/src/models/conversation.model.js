@@ -1,5 +1,26 @@
 const mongoose = require("mongoose");
 
+const sourceSchema = new mongoose.Schema(
+  {
+    documentId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Document",
+      required: true,
+    },
+
+    documentName: {
+      type: String,
+      required: true,
+    },
+
+    chunkId: {
+      type: String,
+      required: true,
+    },
+  },
+  { _id: false },
+);
+
 const conversationSchema = new mongoose.Schema(
   {
     clientId: {
@@ -15,12 +36,13 @@ const conversationSchema = new mongoose.Schema(
 
     answer: {
       type: String,
-      required: true,
       trim: true,
+      default: ""
     },
 
     sources: {
-      type: Array,
+      type: [sourceSchema],
+      default: []
     },
 
     status: {

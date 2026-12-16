@@ -15,11 +15,13 @@ const documentSchema = new mongoose.Schema(
 
     documentType: {
       type: String,
+      required: true,
       trim: true,
     },
 
     taxYear: {
       type: Number,
+      required: true
     },
 
     originalContent: {
