@@ -27,6 +27,7 @@ const documentSchema = new mongoose.Schema(
     originalContent: {
       type: String,
       required: true,
+      trim: true
     },
 
     status: {
