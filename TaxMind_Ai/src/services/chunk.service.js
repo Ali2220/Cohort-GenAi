@@ -25,8 +25,8 @@ async function chunkDocument(documentId) {
 
   // Chunk size aur overlap configure karo
   const splitter = new RecursiveCharacterTextSplitter({
-    chunkSize: 600,
-    chunkOverlap: 100,
+    chunkSize: 50,
+    chunkOverlap: 15,
   });
 
   // Original document ko multiple chunks mein divide karo
