@@ -38,6 +38,8 @@ const humanReviewSchema = new mongoose.Schema(
 
     reason: {
       type: String,
+      required: true,
+      trim: true
     },
 
     relevantContext: {
