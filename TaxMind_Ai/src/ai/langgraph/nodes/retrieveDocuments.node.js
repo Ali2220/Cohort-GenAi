@@ -1,3 +1,4 @@
+require('dotenv').config()
 const { GoogleGenerativeAIEmbeddings } = require("@langchain/google-genai");
 const { Pinecone } = require("@pinecone-database/pinecone");
 

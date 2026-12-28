@@ -45,8 +45,7 @@ Respond with EXACTLY one word: "GROUNDED" or "UNGROUNDED".
     const verdict = aiResponse.content.trim().toUpperCase();
 
     // Check karo ke answer grounded hai ya nahi
-    const isGrounded =
-        verdict.includes("GROUNDED") && !verdict.includes("UNGROUNDED");
+    const isGrounded = verdict === "GROUNDED"
 
     // Answer unsupported hone par human review trigger karo
     if (!isGrounded) {

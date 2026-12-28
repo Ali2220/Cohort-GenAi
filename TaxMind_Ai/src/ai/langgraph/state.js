@@ -1,7 +1,7 @@
 const { Annotation } = require("@langchain/langgraph");
 
 // LangGraph workflow ki shared state define karo
-const state = new Annotation.Root({
+const state = Annotation.Root({
   // Client ka question
   question: Annotation({
     reducer: (prev, curr) => curr,

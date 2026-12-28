@@ -3,7 +3,7 @@ const humanReviewModel = require("../../../models/humanReview.model");
 async function humanReview(state) {
 
     // Retrieved Pinecone documents ko HumanReview schema ke format mein convert kar rahe hain.
-    const relevantContext = state.relevantContext.map((doc) => ({
+    const relevantContext = state.retrievedDocuments.map((doc) => ({
         // MongoDB document ki ID
         documentId: doc.metadata.documentId,
 
