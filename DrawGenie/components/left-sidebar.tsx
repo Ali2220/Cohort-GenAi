@@ -21,11 +21,34 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
 import GridItem from "@/components/grid-item";
 import { filters, ratios } from "@/lib/constants";
-import { ToolButton } from "@/components//tool-button";
+import { ToolButton } from "@/components/tool-button";
+import { useEditorStore } from "@/store/useEditorState";
 
 export const LeftSidebar = () => {
+  const { setPrompt, generateEdit, isGenerating, image } = useEditorStore();
+
+  // AI Remix feature click handler
+  const handleRemix = async (item: (typeof filters)[number]) => {
+    if (!image || isGenerating) {
+      return;
+    }
+
+    try {
+      // Selected feature ka prompt save karo
+      setPrompt(item.prompt);
+
+      // AI image generation start karo
+      await generateEdit();
+    } catch (error) {
+      console.error("Image Remixing failed:", error);
+
+      alert("Image Remixing failed. Please try again.");
+    }
+  };
+
   return (
     <aside className="hidden md:flex w-80 flex-col border-r border-zinc-800 bg-zinc-950/50 z-20 shrink-0 h-full">
       <ScrollArea className="h-full w-full">
@@ -35,30 +58,34 @@ export const LeftSidebar = () => {
             <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
               Tools
             </h3>
+
             <Separator className="bg-zinc-800" />
 
             <div className="grid grid-cols-4 gap-2">
               <ToolButton
                 active={true}
-                onClick={()=>{}}
+                onClick={() => {}}
                 icon={<Hand size={18} />}
                 label="Pan"
               />
+
               <ToolButton
                 active={false}
                 onClick={() => {}}
                 icon={<Square size={18} />}
                 label="Select"
               />
+
               <ToolButton
                 active={false}
-                onClick={()=>{}}
+                onClick={() => {}}
                 icon={<Brush size={18} />}
                 label="Brush"
               />
+
               <ToolButton
                 active={false}
-                onClick={()=>{}}
+                onClick={() => {}}
                 icon={<Eraser size={18} />}
                 label="Erase"
               />
@@ -70,19 +97,18 @@ export const LeftSidebar = () => {
                 <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
                   Size
                 </h3>
+
                 <span className="text-xs font-mono text-zinc-200 bg-zinc-900 border border-zinc-800 px-2 py-1 rounded">
                   10px
                 </span>
               </div>
 
-              {/* Custom styled slider to force yellow theme regardless of global primary color */}
               <Slider
                 defaultValue={[10]}
                 max={100}
                 min={5}
                 step={1}
-                onValueChange={()=>{
-                }}
+                onValueChange={() => {}}
                 className="py-2 [&>.relative>.absolute]:bg-yellow-500 **:[[role=slider]]:border-yellow-500 **:[[role=slider]]:bg-zinc-950 **:[[role=slider]]:ring-offset-zinc-950 **:[[role=slider]]:focus-visible:ring-yellow-500"
               />
             </div>
@@ -104,7 +130,7 @@ export const LeftSidebar = () => {
               className="w-full"
               defaultValue="options"
             >
-              {/* Item 1: Editing Options */}
+              {/* Item 1: AI Editing Options */}
               <AccordionItem value="options" className="border-zinc-800">
                 <AccordionTrigger className="text-zinc-200 hover:text-yellow-500 hover:no-underline py-3 transition-colors">
                   <div className="flex items-center gap-2">
@@ -112,21 +138,20 @@ export const LeftSidebar = () => {
                     <span className="text-sm">AI Editing Options</span>
                   </div>
                 </AccordionTrigger>
+
                 <AccordionContent className="pt-2 pb-4 space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <GridItem
                       icon={Delete}
-                      label={"Remove Background"}
-                      // desc={"clear background"}
-                      onClick={()=>{
-
-                      }}
+                      label="Remove Background"
+                      onClick={() => {}}
                       disabled={true}
                     />
+
                     <GridItem
                       icon={Sparkles}
-                      label={"AI Refreshment"}
-                      desc={""}
+                      label="AI Refreshment"
+                      desc=""
                       onClick={() => {}}
                       disabled={true}
                     />
@@ -134,30 +159,28 @@ export const LeftSidebar = () => {
                 </AccordionContent>
               </AccordionItem>
 
-              {/* Item 2: AI Filters */}
+              {/* Item 2: AI Remix */}
               <AccordionItem value="filters" className="border-zinc-800">
                 <AccordionTrigger className="text-zinc-200 hover:text-yellow-500 hover:no-underline py-3 transition-colors">
                   <div className="flex items-center gap-2">
                     <ImageIcon size={16} />
-                    <span className="text-sm">AI Filters</span>
+
+                    <span className="text-sm">AI Remix Features</span>
                   </div>
                 </AccordionTrigger>
+
                 <AccordionContent className="pt-2 pb-4">
                   <div className="grid grid-cols-2 gap-2">
-                    {filters.map((item, index) => {
-                      return (
-                        <GridItem
-                          key={index}
-                          image={item.image}
-                          label={item.name}
-                          desc={item.prompt}
-                          onClick={() => {
-                            
-                          }}
-                          disabled={true}
-                        />
-                      );
-                    })}
+                    {filters.map((item) => (
+                      <GridItem
+                        key={item.id}
+                        image={item.image}
+                        label={item.name}
+                        desc={item.desc}
+                        onClick={() => handleRemix(item)}
+                        disabled={isGenerating || !image}
+                      />
+                    ))}
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -167,9 +190,11 @@ export const LeftSidebar = () => {
                 <AccordionTrigger className="text-zinc-200 hover:text-yellow-500 hover:no-underline py-3 transition-colors">
                   <div className="flex items-center gap-2">
                     <Maximize size={16} />
+
                     <span className="text-sm">AI Expansion</span>
                   </div>
                 </AccordionTrigger>
+
                 <AccordionContent className="pt-2 pb-4">
                   <div className="grid grid-cols-2 gap-2">
                     {ratios.map((r) => (
@@ -178,9 +203,7 @@ export const LeftSidebar = () => {
                         icon={r.icon}
                         label={r.label}
                         desc={r.desc}
-                        onClick={() => {
-
-                        }}
+                        onClick={() => {}}
                         disabled={true}
                       />
                     ))}

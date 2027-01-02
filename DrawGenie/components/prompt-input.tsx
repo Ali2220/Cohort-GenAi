@@ -119,6 +119,7 @@ export const AIPromptInput = () => {
   // (Enter key press ya Send button click)
 
   const handleSubmit = async (message: PromptInputMessage) => {
+    console.log("Files: ", message.files);
     if (isGenerating) return
     // 1. Get prompt
     const userPrompt = message.text?.trim();
@@ -133,6 +134,9 @@ export const AIPromptInput = () => {
       setStatus("error");
       return;
     }
+
+
+
 
     // 4. Save prompt to Zustand
     setPrompt(userPrompt);
@@ -167,6 +171,7 @@ export const AIPromptInput = () => {
             <PromptInputActionMenu>
               <PromptInputActionMenuTrigger />
               <PromptInputActionMenuContent>
+                {/* Add photos or files */}
                 <PromptInputActionAddAttachments />
               </PromptInputActionMenuContent>
             </PromptInputActionMenu>

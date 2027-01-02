@@ -75,31 +75,35 @@ export const ratios = [
 
 export const filters = [
   {
-    id: "cartoon",
-    name: "Toonify",
+    id: "virtual-outfit",
+    name: "Virtual Outfit / Style Try-On",
+    desc: "Change clothing while preserving the person's identity and pose.",
     prompt:
-      "Redraw the entire image as a vibrant 2D cartoon. Apply bold black outlines, flat coloring, and cel-shading globally to both the subject and the background. Simplify details into a clean comic book style.",
-    image: "/filters/toonify.png",
+      "Change only the visible person's clothing into a premium modern smart-casual outfit. Preserve their facial identity, hairstyle, skin tone, body proportions, pose, hands and original background. Make the new outfit naturally fitted, with realistic fabric texture, folds, lighting and shadows. Do not change the person's identity or introduce additional people.",
+    image: "/filters/Virtual_Outfit.png",
   },
   {
-    id: "ghibli",
-    name: "Ghibli Studio",
+    id: "background-teleportation",
+    name: "Background & Scene Teleportation",
+    desc: "Transform the background into a new environment.",
     prompt:
-      "Transform the whole image into a Studio Ghibli anime scene. Redraw everything with hand-painted backgrounds, vibrant natural greens and blues, fluffy clouds, and cel-shaded characters. Maintain the original composition but strictly enforce the Hayao Miyazaki art style.",
-    image: "/filters/ghibli.png",
+      "Replace the existing background with a beautiful cinematic luxury outdoor environment. Preserve the original subject, facial identity, clothing, body proportions and pose. Keep the subject clearly recognizable and naturally integrated into the new environment. Match the lighting, shadows, perspective and colors realistically. Do not alter the main subject.",
+    image: "/filters/Background_Teleportation.png",
   },
   {
-    id: "cyberpunk",
-    name: "Cyberpunk",
+    id: "product-interior-makeover",
+    name: "Product & Interior Makeover",
+    desc: "Give products or interiors a premium makeover.",
     prompt:
-      "Apply a global Cyberpunk 2077 aesthetic. Shift the entire color palette to neon cyan, magenta, and deep black. Add a futuristic glow, rain reflections, and high-tech digital artifacts to the whole scene.",
-    image: "/filters/cyberpunk.png",
+      "Analyze the uploaded image and identify whether its main subject is a product or an interior space. If it is a product, transform it into a premium commercial studio photograph with professional lighting and an attractive background. Preserve its original shape, proportions, colors, material and branding. If it is an interior, redesign the space with elegant modern furniture, premium decor and professional lighting. Preserve the room's architecture, windows, doors, camera angle and perspective. Keep the result realistic and do not combine these two transformations.",
+    image: "/filters/Product_&_Interior.png",
   },
   {
-    id: "oil_painting",
-    name: "Oil Painting",
+    id: "photo-restoration-time-travel",
+    name: "Photo Restoration & Time-Travel Remix",
+    desc: "Restore old photos and create a vintage-era appearance.",
     prompt:
-      "Re-imagine this image as a classic oil painting on canvas. Apply heavy, visible brushstrokes and rich impasto textures across the entire surface. Blend colors like an Impressionist master (Van Gogh style). Remove all photorealistic sharpness.",
-    image: "/filters/oilpainting.png",
+      "Restore the uploaded photograph by repairing visible scratches, tears, stains, fading and other signs of aging. Recover lost details naturally and colorize black-and-white photographs where appropriate. Then transform the photograph into an authentic 1970s vintage photographic aesthetic, with warm analog colors, subtle film grain and period-appropriate visual details. Preserve the original people's facial identities, recognizable features, pose and composition. Keep the result natural and photorealistic.",
+    image: "/filters/Photo_Restoration.png",
   },
 ];

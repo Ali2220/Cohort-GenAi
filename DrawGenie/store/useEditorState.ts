@@ -262,10 +262,7 @@ export const useEditorStore = create<EditorState>()(
         // AI se generated image
         const editedImage: string = result.editedImage;
 
-        // ==================================
         // SAVE EDITED IMAGE IN HISTORY
-        // ==================================
-
         // Zustand se latest history access karo
         const currentHistory = get().history;
 
